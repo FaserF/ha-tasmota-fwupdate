@@ -1,6 +1,10 @@
 {
   "domain": "tasmota_beta",
   "name": "Tasmota Beta",
+  "categories": [
+    "diy_makers.boards_hardware",
+    "hubs_protocols.wireless_protocols"
+  ],
   "codeowners": [
     "@emontnemery"
   ],
@@ -16,7 +20,7 @@
   "mqtt": [
     "tasmota/discovery/#"
   ],
+  "quality_scale": "platinum",
   "requirements": [],
-  "version": "1.0.0",
-  "quality_scale": "platinum"
+  "version": "1.0.0"
 }
