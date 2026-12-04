@@ -4,16 +4,14 @@ from __future__ import annotations
 
 from typing import Any
 
-from .hatasmota import const as tasmota_const, shutter as tasmota_shutter
-from .hatasmota.entity import TasmotaEntity as HATasmotaEntity
-from .hatasmota.models import DiscoveryHashType
-
 from homeassistant.components.cover import (
     ATTR_POSITION,
     ATTR_TILT_POSITION,
-    DOMAIN as COVER_DOMAIN,
     CoverEntity,
     CoverEntityFeature,
+)
+from homeassistant.components.cover import (
+    DOMAIN as COVER_DOMAIN,
 )
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
@@ -23,6 +21,10 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from .const import DATA_REMOVE_DISCOVER_COMPONENT
 from .discovery import TASMOTA_DISCOVERY_ENTITY_NEW
 from .entity import TasmotaAvailability, TasmotaDiscoveryUpdate
+from .hatasmota import const as tasmota_const
+from .hatasmota import shutter as tasmota_shutter
+from .hatasmota.entity import TasmotaEntity as HATasmotaEntity
+from .hatasmota.models import DiscoveryHashType
 
 
 async def async_setup_entry(

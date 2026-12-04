@@ -12,7 +12,7 @@
   "dependencies": [
     "mqtt"
   ],
-  "documentation": "https://www.home-assistant.io/integrations/tasmota",
+  "documentation": "https://github.com/FaserF/ha-tasmota-fwupdate",
   "iot_class": "local_push",
   "issue_tracker": "https://github.com/FaserF/ha-tasmota-fwupdate/issues",
   "loggers": [

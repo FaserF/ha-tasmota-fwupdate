@@ -2,38 +2,51 @@
 
 from __future__ import annotations
 
-from collections.abc import Awaitable, Callable
 import logging
+from collections.abc import Awaitable, Callable
 from typing import TypedDict, cast
-
-from .hatasmota import const as tasmota_const
-from .hatasmota.discovery import (
-    TasmotaDiscovery,
-    get_device_config as tasmota_get_device_config,
-    get_entities_for_platform as tasmota_get_entities_for_platform,
-    get_entity as tasmota_get_entity,
-    get_trigger as tasmota_get_trigger,
-    get_triggers as tasmota_get_triggers,
-    unique_id_from_hash,
-)
-from .hatasmota.entity import TasmotaEntityConfig
-from .hatasmota.models import DiscoveryHashType, TasmotaDeviceConfig
-from .hatasmota.mqtt import TasmotaMQTTClient
-from .hatasmota.sensor import TasmotaBaseSensorConfig
-from .hatasmota.utils import get_topic_command, get_topic_stat
 
 from homeassistant.components import sensor
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import (
     device_registry as dr,
+)
+from homeassistant.helpers import (
     entity_registry as er,
+)
+from homeassistant.helpers import (
     issue_registry as ir,
 )
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.entity_registry import async_entries_for_device
 
 from .const import DOMAIN, PLATFORMS
+from .hatasmota import const as tasmota_const
+from .hatasmota.discovery import (
+    TasmotaDiscovery,
+    unique_id_from_hash,
+)
+from .hatasmota.discovery import (
+    get_device_config as tasmota_get_device_config,
+)
+from .hatasmota.discovery import (
+    get_entities_for_platform as tasmota_get_entities_for_platform,
+)
+from .hatasmota.discovery import (
+    get_entity as tasmota_get_entity,
+)
+from .hatasmota.discovery import (
+    get_trigger as tasmota_get_trigger,
+)
+from .hatasmota.discovery import (
+    get_triggers as tasmota_get_triggers,
+)
+from .hatasmota.entity import TasmotaEntityConfig
+from .hatasmota.models import DiscoveryHashType, TasmotaDeviceConfig
+from .hatasmota.mqtt import TasmotaMQTTClient
+from .hatasmota.sensor import TasmotaBaseSensorConfig
+from .hatasmota.utils import get_topic_command, get_topic_stat
 
 _LOGGER = logging.getLogger(__name__)
 
