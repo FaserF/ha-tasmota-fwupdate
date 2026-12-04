@@ -4,17 +4,6 @@ from __future__ import annotations
 
 from typing import Any
 
-from .hatasmota import light as tasmota_light
-from .hatasmota.entity import TasmotaEntity as HATasmotaEntity, TasmotaEntityConfig
-from .hatasmota.light import (
-    LIGHT_TYPE_COLDWARM,
-    LIGHT_TYPE_NONE,
-    LIGHT_TYPE_RGB,
-    LIGHT_TYPE_RGBCW,
-    LIGHT_TYPE_RGBW,
-)
-from .hatasmota.models import DiscoveryHashType
-
 from homeassistant.components import light
 from homeassistant.components.light import (
     ATTR_BRIGHTNESS,
@@ -37,6 +26,17 @@ from homeassistant.util import color as color_util
 from .const import DATA_REMOVE_DISCOVER_COMPONENT
 from .discovery import TASMOTA_DISCOVERY_ENTITY_NEW
 from .entity import TasmotaAvailability, TasmotaDiscoveryUpdate, TasmotaOnOffEntity
+from .hatasmota import light as tasmota_light
+from .hatasmota.entity import TasmotaEntity as HATasmotaEntity
+from .hatasmota.entity import TasmotaEntityConfig
+from .hatasmota.light import (
+    LIGHT_TYPE_COLDWARM,
+    LIGHT_TYPE_NONE,
+    LIGHT_TYPE_RGB,
+    LIGHT_TYPE_RGBCW,
+    LIGHT_TYPE_RGBW,
+)
+from .hatasmota.models import DiscoveryHashType
 
 DEFAULT_BRIGHTNESS_MAX = 255
 TASMOTA_BRIGHTNESS_MAX = 100

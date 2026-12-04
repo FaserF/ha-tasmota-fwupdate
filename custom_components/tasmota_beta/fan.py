@@ -4,12 +4,10 @@ from __future__ import annotations
 
 from typing import Any
 
-from .hatasmota import const as tasmota_const, fan as tasmota_fan
-from .hatasmota.entity import TasmotaEntity as HATasmotaEntity
-from .hatasmota.models import DiscoveryHashType
-
 from homeassistant.components.fan import (
     DOMAIN as FAN_DOMAIN,
+)
+from homeassistant.components.fan import (
     FanEntity,
     FanEntityFeature,
 )
@@ -25,6 +23,10 @@ from homeassistant.util.percentage import (
 from .const import DATA_REMOVE_DISCOVER_COMPONENT
 from .discovery import TASMOTA_DISCOVERY_ENTITY_NEW
 from .entity import TasmotaAvailability, TasmotaDiscoveryUpdate
+from .hatasmota import const as tasmota_const
+from .hatasmota import fan as tasmota_fan
+from .hatasmota.entity import TasmotaEntity as HATasmotaEntity
+from .hatasmota.models import DiscoveryHashType
 
 ORDERED_NAMED_FAN_SPEEDS = [
     tasmota_const.FAN_SPEED_LOW,
