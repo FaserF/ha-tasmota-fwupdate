@@ -119,7 +119,7 @@ async def _fetch_latest_release(hass: HomeAssistant) -> dict[str, Any] | None:
         _LOGGER.warning("Timeout fetching latest Tasmota release from GitHub")
     except aiohttp.ClientError as err:
         _LOGGER.warning("Error fetching latest Tasmota release: %s", err)
-    except Exception:  # noqa: BLE001
+    except Exception:
         _LOGGER.exception("Unexpected error fetching Tasmota release")
     return None
 

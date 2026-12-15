@@ -136,7 +136,7 @@ class DuplicatedTopicIssueData(TypedDict):
     topic: str
 
 
-async def async_start(  # noqa: C901
+async def async_start(
     hass: HomeAssistant,
     discovery_topic: str,
     config_entry: ConfigEntry,
