@@ -5,10 +5,6 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any
 
-from .hatasmota import const as hc, sensor as tasmota_sensor, status_sensor
-from .hatasmota.entity import TasmotaEntity as HATasmotaEntity
-from .hatasmota.models import DiscoveryHashType
-
 from homeassistant.components import sensor
 from homeassistant.components.sensor import (
     SensorDeviceClass,
@@ -45,6 +41,11 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from .const import DATA_REMOVE_DISCOVER_COMPONENT
 from .discovery import TASMOTA_DISCOVERY_ENTITY_NEW
 from .entity import TasmotaAvailability, TasmotaDiscoveryUpdate
+from .hatasmota import const as hc
+from .hatasmota import sensor as tasmota_sensor
+from .hatasmota import status_sensor
+from .hatasmota.entity import TasmotaEntity as HATasmotaEntity
+from .hatasmota.models import DiscoveryHashType
 
 DEVICE_CLASS = "device_class"
 STATE_CLASS = "state_class"

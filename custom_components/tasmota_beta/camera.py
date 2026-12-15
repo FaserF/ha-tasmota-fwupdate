@@ -7,10 +7,6 @@ import logging
 from typing import Any
 
 import aiohttp
-from .hatasmota import camera as tasmota_camera
-from .hatasmota.entity import TasmotaEntity as HATasmotaEntity
-from .hatasmota.models import DiscoveryHashType
-
 from homeassistant.components import camera
 from homeassistant.components.camera import Camera
 from homeassistant.config_entries import ConfigEntry
@@ -26,6 +22,9 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from .const import DATA_REMOVE_DISCOVER_COMPONENT
 from .discovery import TASMOTA_DISCOVERY_ENTITY_NEW
 from .entity import TasmotaAvailability, TasmotaDiscoveryUpdate, TasmotaEntity
+from .hatasmota import camera as tasmota_camera
+from .hatasmota.entity import TasmotaEntity as HATasmotaEntity
+from .hatasmota.models import DiscoveryHashType
 
 TIMEOUT = 10
 
