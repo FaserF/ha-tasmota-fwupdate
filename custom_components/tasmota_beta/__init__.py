@@ -22,6 +22,7 @@ from .const import (
     DATA_UNSUB,
     PLATFORMS,
 )
+from .ha_sentinel_discovery import async_register_with_ha_sentinel
 from .hatasmota.const import (
     CONF_IP,
     CONF_MAC,
@@ -77,6 +78,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         hass, discovery_prefix, entry, tasmota_mqtt, async_discover_device
     )
 
+    entry.async_create_background_task(
+        hass,
+        async_register_with_ha_sentinel(hass, entry),
+        f"{entry.domain}_ha_sentinel_discovery",
+    )
     return True
 
 

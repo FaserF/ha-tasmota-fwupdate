@@ -346,7 +346,7 @@ def get_camera_entities(
 
     entity = None
     discovery_hash = (discovery_msg[CONF_MAC], "camera", "camera", 0)
-    if CONF_CAM in discovery_msg and discovery_msg[CONF_CAM]:
+    if discovery_msg.get(CONF_CAM):
         entity = TasmotaCameraConfig.from_discovery_message(discovery_msg, "camera")
     camera_entities.append((entity, discovery_hash))
 
