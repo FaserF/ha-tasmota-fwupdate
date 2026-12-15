@@ -1,10 +1,17 @@
 {
   "domain": "tasmota_beta",
   "name": "Tasmota Beta",
+  "categories": [
+    "diy_makers.boards_hardware",
+    "computers_network.monitoring"
+  ],
   "codeowners": [
     "@emontnemery"
   ],
   "config_flow": true,
+  "connectivity": [
+    "mqtt"
+  ],
   "dependencies": [
     "mqtt"
   ],
@@ -16,7 +23,7 @@
   "mqtt": [
     "tasmota/discovery/#"
   ],
+  "quality_scale": "platinum",
   "requirements": [],
-  "version": "1.0.0",
-  "quality_scale": "platinum"
+  "version": "1.0.0"
 }
