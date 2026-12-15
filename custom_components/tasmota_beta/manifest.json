@@ -9,6 +9,9 @@
     "@emontnemery"
   ],
   "config_flow": true,
+  "connectivity": [
+    "mqtt"
+  ],
   "dependencies": [
     "mqtt"
   ],
